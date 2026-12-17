@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1e1e1e">
+    <title>GMC Defence | Admin Flash Briefing</title>
+
+    <link rel="icon" type="image/png" href="https://gmc-defence-services.github.io/welcome-gmc/gmc_crest_light.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gmc-red: #ee001f;
+            --gmc-red-dark: #c40019;
+            --gmc-anthracite: #1e1e1e;
+            --gmc-offwhite: #f9f9f9;
+            --gmc-white: #ffffff;
+            --gmc-border: #dcdcdc;
+            --gmc-text-muted: #5a5a5a;
+            --gmc-success: #1b7a3d;
+            --font-header: 'Archivo', sans-serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --radius: 6px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--gmc-offwhite);
+            color: var(--gmc-anthracite);
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: var(--gmc-anthracite);
+            color: var(--gmc-white);
+            padding: 14px 20px;
+            border-bottom: 3px solid var(--gmc-red);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-logo { height: 30px; width: auto; display: block; }
+
+        .btn-logout {
+            background: transparent;
+            color: #e0e0e0;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-family: var(--font-header);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        main {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 20px 16px 40px;
+        }
+
+        .card {
+            background: var(--gmc-white);
+            border: 1px solid var(--gmc-border);
+            border-radius: var(--radius);
+            padding: 18px;
+            margin-bottom: 18px;
+        }
+
+        .card-highlight { border-left: 4px solid var(--gmc-red); }
+
+        h1, h2 {
+            font-family: var(--font-header);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 12px;
+        }
+
+        h1 { font-size: 1.2rem; }
+        h2 { font-size: 1rem; color: var(--gmc-anthracite); }
+
+        .login-box {
+            max-width: 400px;
+            margin: 60px auto;
+        }
+
+        label {
+            display: block;
+            font-family: var(--font-header);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 4px;
+            color: var(--gmc-anthracite);
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--gmc-border);
+            border-radius: 4px;
+            font-family: var(--font-body);
+            font-size: 0.92rem;
+            margin-bottom: 12px;
+            background: #fff;
+        }
+
+        textarea { min-height: 76px; resize: vertical; }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 560px) {
+            .grid-2 { grid-template-columns: 1fr; gap: 0; }
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 14px;
+            font-family: var(--font-header);
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-primary { background: var(--gmc-red); color: #fff; }
+        .btn-dark { background: var(--gmc-anthracite); color: #fff; }
+        .btn-outline { background: transparent; border: 1px solid var(--gmc-anthracite); color: var(--gmc-anthracite); }
+        .btn-success { background: var(--gmc-success); color: #fff; }
+
+        .actions-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .msg {
+            font-size: 0.85rem;
+            margin-top: 8px;
+            font-weight: 600;
+        }
+
+        .msg.error { color: var(--gmc-red); }
+        .msg.ok { color: var(--gmc-success); }
+
+        .briefing-item {
+            border: 1px solid var(--gmc-border);
+            border-left: 4px solid var(--gmc-success);
+            border-radius: 4px;
+            padding: 14px;
+            margin-bottom: 12px;
+            background: #fff;
+        }
+
+        .briefing-item.killed {
+            border-left-color: #999;
+            opacity: 0.78;
+            background: #f3f3f3;
+        }
+
+        .briefing-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .status-pill {
+            font-family: var(--font-header);
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 3px 7px;
+            border-radius: 3px;
+            color: #fff;
+            background: var(--gmc-success);
+            flex-shrink: 0;
+        }
+
+        .status-pill.killed { background: #666; }
+
+        .meta {
+            font-size: 0.82rem;
+            color: var(--gmc-text-muted);
+            margin-bottom: 6px;
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="./assets/gmc_standard_dark.png" alt="GMC Defence" class="header-logo">
+        <button id="logout-btn" class="btn-logout hidden">Esci</button>
+    </header>
+
+    <main>
+        <!-- LOGIN -->
+        <section id="login-section" class="card card-highlight login-box">
+            <h1>Admin Flash Briefing</h1>
+            <form id="login-form">
+                <label for="login-email">Email</label>
+                <input id="login-email" type="email" required placeholder="nome@gmcdefence.net">
+                <label for="login-pass">Password</label>
+                <input id="login-pass" type="password" required placeholder="••••••••">
+                <button type="submit" class="btn btn-primary" style="width:100%;">Accedi</button>
+                <div id="login-msg" class="msg error"></div>
+            </form>
+        </section>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard-section" class="hidden">
+            <div class="card card-highlight">
+                <h2 id="form-title">Nuovo Flash Briefing</h2>
+                <form id="briefing-form">
+                    <div class="grid-2">
+                        <div>
+                            <label for="f-id">ID Link (slug univoco, es. milano-18dic)</label>
+                            <input id="f-id" type="text" required placeholder="evento-data">
+                        </div>
+                        <div>
+                            <label for="f-titolo">Titolo Evento</label>
+                            <input id="f-titolo" type="text" required placeholder="Es. Evento Privato Roma">
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div>
+                            <label for="f-data">Data</label>
+                            <input id="f-data" type="text" required placeholder="Es. 18 Dicembre 2026">
+                        </div>
+                        <div>
+                            <label for="f-orario">Orario Convocazione</label>
+                            <input id="f-orario" type="text" required placeholder="Es. 17:45 (inizio 18:00)">
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div>
+                            <label for="f-indirizzo">Indirizzo</label>
+                            <input id="f-indirizzo" type="text" required placeholder="Via ..., Città">
+                        </div>
+                        <div>
+                            <label for="f-maps">Link Google Maps</label>
+                            <input id="f-maps" type="url" placeholder="https://maps.app.goo.gl/...">
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div>
+                            <label for="f-ref-nome">Referente / Team Leader</label>
+                            <input id="f-ref-nome" type="text" required placeholder="Nome e Cognome">
+                        </div>
+                        <div>
+                            <label for="f-ref-tel">Telefono Referente</label>
+                            <input id="f-ref-tel" type="tel" required placeholder="+39 ...">
+                        </div>
+                    </div>
+
+                    <label for="f-dress">Dress Code</label>
+                    <input id="f-dress" type="text" placeholder="Es. Abito scuro, camicia bianca, cravatta nera">
+
+                    <label for="f-equip">Equipaggiamento (compilato dal Referente)</label>
+                    <textarea id="f-equip" placeholder="Es. Radio + auricolare trasparente, badge evento, torcia..."></textarea>
+
+                    <label for="f-note">Note Operative / Postazioni</label>
+                    <textarea id="f-note" placeholder="Indicazioni postazioni, varchi, consegne rapide..."></textarea>
+
+                    <div class="actions-row">
+                        <button type="submit" class="btn btn-primary">Salva e Attiva Briefing</button>
+                        <button type="button" id="reset-btn" class="btn btn-outline">Pulisci Campi</button>
+                    </div>
+                    <div id="form-msg" class="msg"></div>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Briefing Creati</h2>
+                <div id="briefings-list">Caricamento...</div>
+            </div>
+        </section>
+    </main>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+        import { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCq9ZiemTK1Xfw8VK14Rompuf2iCu_bJcg",
+            authDomain: "gmc-flash-briefing.firebaseapp.com",
+            projectId: "gmc-flash-briefing",
+            storageBucket: "gmc-flash-briefing.firebasestorage.app",
+            messagingSenderId: "978730957450",
+            appId: "1:978730957450:web:7f9a909a0f324a2e848b73",
+            measurementId: "G-MJM4D7C5XN"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        const loginSec = document.getElementById("login-section");
+        const dashSec = document.getElementById("dashboard-section");
+        const logoutBtn = document.getElementById("logout-btn");
+        const loginMsg = document.getElementById("login-msg");
+        const formMsg = document.getElementById("form-msg");
+        const listEl = document.getElementById("briefings-list");
+
+        let unsubList = null;
+
+        function slugify(str) {
+            return str.toLowerCase().trim()
+                .replace(/[^a-z0-9-_]+/g, "-")
+                .replace(/^-+|-+$/g, "");
+        }
+
+        function esc(str) {
+            return String(str || "")
+                .replace(/&/g, "&")
+                .replace(/</g, "<")
+                .replace(/>/g, ">")
+                .replace(/"/g, """);
+        }
+
+        function getBaseUrl() {
+            const url = new URL(window.location.href);
+            url.pathname = url.pathname.replace(/admin\.html$/i, "index.html");
+            if (!url.pathname.endsWith("index.html")) {
+                url.pathname = url.pathname.replace(/\/?$/, "/index.html");
+            }
+            url.search = "";
+            url.hash = "";
+            return url.toString();
+        }
+
+        document.getElementById("login-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            loginMsg.textContent = "";
+            try {
+                await signInWithEmailAndPassword(
+                    auth,
+                    document.getElementById("login-email").value.trim(),
+                    document.getElementById("login-pass").value
+                );
+            } catch (err) {
+                loginMsg.textContent = "Credenziali non valide o accesso negato.";
+            }
+        });
+
+        logoutBtn.addEventListener("click", () => signOut(auth));
+
+        document.getElementById("reset-btn").addEventListener("click", () => {
+            document.getElementById("briefing-form").reset();
+            document.getElementById("form-title").textContent = "Nuovo Flash Briefing";
+            formMsg.textContent = "";
+        });
+
+        document.getElementById("briefing-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const id = slugify(document.getElementById("f-id").value);
+            if (!id) {
+                formMsg.className = "msg error";
+                formMsg.textContent = "Inserisci un ID valido (lettere, numeri, trattini).";
+                return;
+            }
+            const payload = {
+                titolo: document.getElementById("f-titolo").value.trim(),
+                data: document.getElementById("f-data").value.trim(),
+                orario: document.getElementById("f-orario").value.trim(),
+                indirizzo: document.getElementById("f-indirizzo").value.trim(),
+                mapsUrl: document.getElementById("f-maps").value.trim(),
+                referenteNome: document.getElementById("f-ref-nome").value.trim(),
+                referenteTel: document.getElementById("f-ref-tel").value.trim(),
+                dressCode: document.getElementById("f-dress").value.trim(),
+                equipaggiamento: document.getElementById("f-equip").value.trim(),
+                note: document.getElementById("f-note").value.trim(),
+                active: true,
+                updatedAt: serverTimestamp()
+            };
+            try {
+                await setDoc(doc(db, "briefings", id), payload, { merge: true });
+                formMsg.className = "msg ok";
+                formMsg.textContent = `Briefing "${id}" salvato e attivo.`;
+                document.getElementById("form-title").textContent = "Nuovo Flash Briefing";
+            } catch (err) {
+                formMsg.className = "msg error";
+                formMsg.textContent = "Errore nel salvataggio: controlla le regole Firestore.";
+            }
+        });
+
+        function renderList(docs) {
+            if (!docs.length) {
+                listEl.innerHTML = `<p class="meta">Nessun briefing presente.</p>`;
+                return;
+            }
+            const base = getBaseUrl();
+            listEl.innerHTML = docs.map(({ id, data }) => {
+                const isActive = !!data.active;
+                const link = `${base}?id=${encodeURIComponent(id)}`;
+                return `
+                    <div class="briefing-item ${isActive ? "" : "killed"}">
+                        <div class="briefing-head">
+                            <div>
+                                <strong>${esc(data.titolo || id)}</strong>
+                                <div class="meta">${esc(data.data || "")} • ${esc(data.orario || "")} • ID: <code>${esc(id)}</code></div>
+                            </div>
+                            <span class="status-pill ${isActive ? "" : "killed"}">${isActive ? "ATTIVO" : "KILLED"}</span>
+                        </div>
+                        <div class="actions-row">
+                            <button class="btn btn-outline" data-action="copy" data-link="${esc(link)}">Copia Link</button>
+                            <a class="btn btn-dark" href="${esc(link)}" target="_blank" rel="noopener">Apri</a>
+                            <button class="btn btn-outline" data-action="edit" data-id="${esc(id)}">Modifica</button>
+                            <button class="btn ${isActive ? "btn-primary" : "btn-success"}" data-action="toggle" data-id="${esc(id)}" data-active="${isActive}">
+                                ${isActive ? "KILL" : "Riattiva"}
+                            </button>
+                            <button class="btn btn-outline" data-action="delete" data-id="${esc(id)}">Elimina</button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            const mapById = Object.fromEntries(docs.map(d => [d.id, d.data]));
+
+            listEl.querySelectorAll("button[data-action]").forEach(btn => {
+                btn.addEventListener("click", async () => {
+                    const action = btn.dataset.action;
+                    const id = btn.dataset.id;
+                    if (action === "copy") {
+                        await navigator.clipboard.writeText(btn.dataset.link);
+                        btn.textContent = "Copiato!";
+                        setTimeout(() => btn.textContent = "Copia Link", 1800);
+                    } else if (action === "edit") {
+                        const d = mapById[id];
+                        document.getElementById("f-id").value = id;
+                        document.getElementById("f-titolo").value = d.titolo || "";
+                        document.getElementById("f-data").value = d.data || "";
+                        document.getElementById("f-orario").value = d.orario || "";
+                        document.getElementById("f-indirizzo").value = d.indirizzo || "";
+                        document.getElementById("f-maps").value = d.mapsUrl || "";
+                        document.getElementById("f-ref-nome").value = d.referenteNome || "";
+                        document.getElementById("f-ref-tel").value = d.referenteTel || "";
+                        document.getElementById("f-dress").value = d.dressCode || "";
+                        document.getElementById("f-equip").value = d.equipaggiamento || "";
+                        document.getElementById("f-note").value = d.note || "";
+                        document.getElementById("form-title").textContent = `Modifica: ${id}`;
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                    } else if (action === "toggle") {
+                        const current = btn.dataset.active === "true";
+                        await updateDoc(doc(db, "briefings", id), {
+                            active: !current,
+                            updatedAt: serverTimestamp()
+                        });
+                    } else if (action === "delete") {
+                        if (confirm(`Eliminare definitivamente "${id}"?`)) {
+                            await deleteDoc(doc(db, "briefings", id));
+                        }
+                    }
+                });
+            });
+        }
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                loginSec.classList.add("hidden");
+                dashSec.classList.remove("hidden");
+                logoutBtn.classList.remove("hidden");
+                if (!unsubList) {
+                    unsubList = onSnapshot(collection(db, "briefings"), (snap) => {
+                        const docs = snap.docs.map(d => ({ id: d.id, data: d.data() }));
+                        renderList(docs);
+                    });
+                }
+            } else {
+                loginSec.classList.remove("hidden");
+                dashSec.classList.add("hidden");
+                logoutBtn.classList.add("hidden");
+                if (unsubList) { unsubList(); unsubList = null; }
+            }
+        });
+    </script>
+</body>
+</html>
