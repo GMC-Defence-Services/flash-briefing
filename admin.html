@@ -448,7 +448,9 @@
                             <span class="status-pill ${isActive ? "" : "killed"}">${isActive ? "ATTIVO" : "KILLED"}</span>
                         </div>
                         <div class="actions-row">
-                            <button class="btn btn-outline" data-action="copy" data-link="${esc(link)}">Copia Link</button>
+                            <button class="btn btn-wa" data-action="wa" data-id="${esc(id)}" data-link="${esc(link)}">WhatsApp</button>
+              <button class="btn btn-outline" data-action="qr" data-id="${esc(id)}" data-link="${esc(link)}">QR Code</button>
+              <button class="btn btn-outline" data-action="copy" data-link="${esc(link)}">Copia Link</button>
                             <a class="btn btn-dark" href="${esc(link)}" target="_blank" rel="noopener">Apri</a>
                             <button class="btn btn-outline" data-action="edit" data-id="${esc(id)}">Modifica</button>
                             <button class="btn ${isActive ? "btn-primary" : "btn-success"}" data-action="toggle" data-id="${esc(id)}" data-active="${isActive}">
