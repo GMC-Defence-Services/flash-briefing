@@ -206,7 +206,24 @@
         }
 
         .hidden { display: none !important; }
-    </style>
+    
+    .btn-wa { background: #25D366; color: #fff; border-color: #25D366; }
+    .btn-wa:hover { background: #1ebe5d; border-color: #1ebe5d; }
+    .qr-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+      display: none; align-items: center; justify-content: center;
+      z-index: 9999; padding: 16px;
+    }
+    .qr-overlay.open { display: flex; }
+    .qr-card {
+      background: #fff; color: #111; border-radius: 16px;
+      padding: 24px; max-width: 340px; width: 100%;
+      text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    .qr-card h3 { margin: 0 0 12px; font-size: 18px; }
+    .qr-card img { width: 220px; height: 220px; border: 1px solid #e5e7eb; border-radius: 12px; }
+    .qr-card .qr-url { font-size: 11px; color: #555; word-break: break-all; margin: 12px 0 16px; }
+  </style>
 </head>
 <body>
 
@@ -288,6 +305,8 @@
                     <textarea id="f-note" placeholder="Indicazioni postazioni, varchi, consegne rapide..."></textarea>
 
                     <div class="actions-row">
+              <button class="btn btn-wa" data-action="wa" data-id="${esc(id)}" data-link="${esc(link)}">WhatsApp</button>
+              <button class="btn btn-outline" data-action="qr" data-id="${esc(id)}" data-link="${esc(link)}">QR Code</button>
                         <button type="submit" class="btn btn-primary">Salva e Attiva Briefing</button>
                         <button type="button" id="reset-btn" class="btn btn-outline">Pulisci Campi</button>
                     </div>
@@ -447,7 +466,20 @@
                 btn.addEventListener("click", async () => {
                     const action = btn.dataset.action;
                     const id = btn.dataset.id;
-                    if (action === "copy") {
+                    if (action === "wa") {
+              const d = mapById[id] || {};
+              const titolo = d.titolo || id;
+              const info = [d.data, d.orario].filter(Boolean).join(" • ");
+              const msg = `🚨 *BRIEFING OPERATIVO — ${titolo}*${info ? "\n" + info : ""}\n\nApri il link:\n${btn.dataset.link}`;
+              window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+            } else if (action === "qr") {
+              const d = mapById[id] || {};
+              const link = btn.dataset.link;
+              document.getElementById("qr-title").textContent = d.titolo || id;
+              document.getElementById("qr-url").textContent = link;
+              document.getElementById("qr-img").src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data=${encodeURIComponent(link)}`;
+              document.getElementById("qr-modal").classList.add("open");
+            } else if (action === "copy") {
                         await navigator.clipboard.writeText(btn.dataset.link);
                         btn.textContent = "Copiato!";
                         setTimeout(() => btn.textContent = "Copia Link", 1800);
@@ -500,5 +532,14 @@
             }
         });
     </script>
+
+  <div class="qr-overlay" id="qr-modal" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="qr-card">
+      <h3 id="qr-title">QR Code Briefing</h3>
+      <img id="qr-img" src="" alt="QR Code Briefing" />
+      <div class="qr-url" id="qr-url"></div>
+      <button class="btn btn-dark" type="button" onclick="document.getElementById('qr-modal').classList.remove('open')">Chiudi</button>
+    </div>
+  </div>
 </body>
 </html>
