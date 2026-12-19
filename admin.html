@@ -472,7 +472,7 @@
               const d = mapById[id] || {};
               const titolo = d.titolo || id;
               const info = [d.data, d.orario].filter(Boolean).join(" • ");
-              const msg = `🚨 *BRIEFING OPERATIVO — ${titolo}*${info ? "\n" + info : ""}\n\nApri il link:\n${btn.dataset.link}`;
+              const msg = `*BRIEFING OPERATIVO — ${titolo}*${info ? "\n" + info : ""}\n\nApri il link:\n${btn.dataset.link}`;
               window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
             } else if (action === "qr") {
               const d = mapById[id] || {};
